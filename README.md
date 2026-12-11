@@ -287,6 +287,14 @@ aios-lite/
 
 ---
 
+## Créditos
+
+O AIOS Lite é uma versão enxuta derivada do [Synkra AIOX](https://github.com/SynkraAI/aiox-core) (antes chamado Synkra AIOS), da SynkraAI Inc., que por sua vez deriva do [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD), criado por Brian Madison. Ambos são distribuídos sob a licença MIT, e os avisos de copyright originais estão no arquivo `LICENSE`.
+
+BMad, BMad Method e BMad Core são marcas da BMad Code, LLC, e não são licenciadas pela MIT.
+
+---
+
 ## Licença
 
-MIT — Robson Marques
+MIT — Robson Marques, com os avisos de copyright do Synkra AIOX e do BMad Method (veja `LICENSE`).
