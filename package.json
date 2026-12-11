@@ -1,14 +1,19 @@
 {
-  "name": "aios-lite",
+  "name": "aios-lite-ok",
   "version": "1.0.0",
   "description": "AIOS Lite — Framework enxuto de desenvolvimento guiado por IA para MVPs",
   "main": "src/installer.js",
   "bin": {
-    "aios-lite": "bin/install.js"
+    "aios-lite-ok": "bin/install.js"
   },
+  "files": [
+    "bin/",
+    "src/",
+    "templates/",
+    ".aios-lite-install.example.json"
+  ],
   "scripts": {
-    "install-in-project": "node bin/install.js",
-    "postinstall": "node bin/install.js $(pwd) --non-interactive || true"
+    "install-in-project": "node bin/install.js"
   },
   "dependencies": {
     "chalk": "^4.1.2",
@@ -18,7 +23,21 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "keywords": ["aios", "ai-agents", "development-framework", "mvp", "github-copilot"],
+  "keywords": [
+    "aios",
+    "ai-agents",
+    "development-framework",
+    "mvp",
+    "github-copilot"
+  ],
   "author": "Robson Marques",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Romarck/aios-lite.git"
+  },
+  "homepage": "https://github.com/Romarck/aios-lite#readme",
+  "bugs": {
+    "url": "https://github.com/Romarck/aios-lite/issues"
+  }
 }
