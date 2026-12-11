@@ -52,34 +52,42 @@ Veja `requirements.txt` para lista completa. Resumidamente:
 - Node.js 18+
 - npm 9+
 
-### Passo 1: Clonar e Instalar Dependências
+### Opção A: npx (recomendado)
+
+Dentro da pasta do seu projeto, rode:
+
+```bash
+cd /caminho/do/seu-projeto
+npx aios-lite-ok
+```
+
+O `npx` baixa o pacote [`aios-lite-ok`](https://www.npmjs.com/package/aios-lite-ok) do npm e abre o instalador interativo na pasta atual. Nada é instalado globalmente e nenhum script roda automaticamente na instalação.
+
+Para instalar sem perguntas, com a configuração padrão (ou com a do arquivo `.aios-lite-install.json`, se existir na pasta do projeto):
+
+```bash
+npx aios-lite-ok . --non-interactive
+```
+
+Veja `.aios-lite-install.example.json` neste repositório como modelo desse arquivo.
+
+### Opção B: git clone
 
 ```bash
 mkdir -p ~/tools
 git clone https://github.com/Romarck/aios-lite.git ~/tools/aios-lite
 cd ~/tools/aios-lite
 npm install
+
+# Depois, a partir da pasta do seu projeto:
+cd /caminho/do/seu-projeto
+node ~/tools/aios-lite/bin/install.js
 ```
 
-**Dependências instaladas** (veja `requirements.txt`):
+**Dependências** (veja `requirements.txt`):
 - `chalk` (4.1.2) — Colorização de terminal
 - `fs-extra` (11.3.0) — Operações de arquivo avançadas
 - `inquirer` (8.2.6) — Interface interativa de perguntas
-
-### Passo 2: Usar em seu Projeto
-
-```bash
-# Opção A: Clonar em ~/tools/ (recomendado)
-cd ~/tools/aios-lite
-node bin/install.js
-
-# OU Opção B: Clone em outro local
-cd /caminho/do/seu-projeto
-git clone https://github.com/Romarck/aios-lite.git aios-lite
-cd aios-lite
-npm install
-node bin/install.js
-```
 
 **Responda as perguntas interativas:**
 - Nome do projeto
@@ -89,9 +97,11 @@ node bin/install.js
 
 **Arquivos gerados no seu projeto:**
 - `.aios-lite/config.yaml` — Configuração
-- `.claude/CLAUDE.md` ou `.github/copilot-instructions.md` — Instruções para IA
-- `docs/prd.md`, `docs/architecture.md` — Templates
-- `docs/stories/`, `docs/decisions/` — Diretórios vazios
+- `.aios-lite/constitution.md` — Princípios fundamentais
+- `.claude/CLAUDE.md` (Claude Code) e/ou `.github/copilot-instructions.md` + `.github/agents/*.agent.md` (Copilot) — Instruções para IA
+- `docs/prd.md`, `docs/architecture.md`, `docs/security-first.md` — Templates
+- `docs/workflow-greenfield.md` ou `docs/workflow-brownfield.md` — Fluxo recomendado
+- `docs/stories/`, `docs/decisions/`, `docs/security/` — Diretórios vazios
 
 ---
 
@@ -99,7 +109,7 @@ node bin/install.js
 
 ### GitHub Copilot
 1. Abra o VS Code no seu projeto
-2. Selecione o agente no Copilot Chat (ex: `@product`)
+2. Selecione o agente no Copilot Chat (ex: `po`)
 3. Digite: `*brainstorm` (ou outro comando)
 
 ### Claude Code
@@ -226,8 +236,8 @@ claude
 1. **Story-Driven** — Nenhum código sem story em `docs/stories/`
 2. **Autoridade dos Agentes** — Cada agente tem escopo exclusivo
 3. **Sem Invenção** — Tudo deve rastrear para PRD ou requisitos documentados
-4. **Qualidade Primeiro** — Toda story passa pelo `@ship` antes de deploy
-5. **Segurança Obstinada** — `@security` valida código, dependências e compliance regulatório
+4. **Qualidade Primeiro** — Toda story passa pelo `@qadv` antes de deploy
+5. **Segurança Obstinada** — `@si` valida código, dependências e compliance regulatório
 
 ---
 
@@ -243,6 +253,8 @@ node --version  # Deve ser v18.0.0+
 ```bash
 # Certifique-se de estar no diretório do projeto:
 cd /seu-projeto
+npx aios-lite-ok
+# ou, se instalou via git clone:
 node ~/tools/aios-lite/bin/install.js
 ```
 
@@ -258,30 +270,31 @@ node ~/tools/aios-lite/bin/install.js
 
 ```
 aios-lite/
-├── agents/                    # Definições dos 5 agentes (marketplace)
-│   ├── product.agent.md       # @product — Brainstorm, PRD, stories
-│   ├── architect.agent.md     # @architect — Stack, arquitetura, ADRs
-│   ├── dev.agent.md           # @dev — Implementação agnóstica
-│   ├── ux.agent.md            # @ux — Pesquisa, wireframes, design
-│   └── ship.agent.md          # @ship — QA, deploy, releases
 ├── bin/
-│   └── install.js             # CLI entry point
-├── config/
-│   └── squad-config.yaml      # Configuração do squad
+│   └── install.js          # CLI (comando aios-lite-ok)
 ├── src/
 │   ├── installer.js        # Lógica interativa
 │   └── generator.js        # Geração de arquivos
 ├── templates/
-│   ├── agents/             # 5 agentes
-│   ├── docs/               # Templates (PRD, story, etc)
+│   ├── agents/             # 6 agentes (po, architect, dev, ux, si, qadv)
+│   ├── docs/               # Templates (PRD, arquitetura, story, segurança)
 │   ├── workflows/          # Greenfield e brownfield
-│   ├── ide/                # Instruções para IDEs
+│   ├── ide/                # Instruções para Claude Code e Copilot
 │   └── constitution.md     # Princípios fundamentais
+├── .aios-lite-install.example.json  # Modelo para instalação sem perguntas
 └── package.json
 ```
 
 ---
 
+## Créditos
+
+O AIOS Lite é uma versão enxuta derivada do [Synkra AIOX](https://github.com/SynkraAI/aiox-core) (antes chamado Synkra AIOS), da SynkraAI Inc., que por sua vez deriva do [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD), criado por Brian Madison. Ambos são distribuídos sob a licença MIT, e os avisos de copyright originais estão no arquivo `LICENSE`.
+
+BMad, BMad Method e BMad Core são marcas da BMad Code, LLC, e não são licenciadas pela MIT.
+
+---
+
 ## Licença
 
-MIT — Robson Marques
+MIT — Robson Marques, com os avisos de copyright do Synkra AIOX e do BMad Method (veja `LICENSE`).
